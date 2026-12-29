@@ -105,12 +105,5 @@ document.addEventListener('click', e => {
   } else if (/iPhone|iPad|iPod/i.test(ua)) {
     e.preventDefault();
     location.href = 'instagram://user?username=renatogontijo_';
-    // se a página continuar na frente, o aplicativo não abriu
-    let saiu = false;
-    const marcar = () => { saiu = true; };
-    window.addEventListener('blur', marcar, { once: true });
-    window.addEventListener('pagehide', marcar, { once: true });
-    document.addEventListener('visibilitychange', marcar, { once: true });
-    setTimeout(() => { if (!saiu && !document.hidden) location.href = a.href; }, 2500);
   }
 });
