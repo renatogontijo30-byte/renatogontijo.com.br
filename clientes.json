@@ -1,0 +1,48 @@
+{
+  "produtora": "Renato Gontijo",
+  "whatsapp": "5537984183154",
+  "clientes": {
+    "stephanie-e-luis": {
+      "noivos": "Stephanie & Luís",
+      "dataCasamento": "2026-12-05",
+      "local": "",
+      "dataEnvio": "2026-12-17",
+      "qualidade": "Full HD",
+      "capa": "1Ohrjd6xxLJ8Gy6i8aDh6FSRyBUNt-HPc",
+      "destaques": [
+        "1W2BA3JQRtktMIEX35QVQBISsXzT7kYxm",
+        "133pxbsgoVqg_HWItlMRmdN6UENS3P1Uq",
+        "1S82XfSEZagfQi6A1YaTzGZyTxb22nTr0",
+        "1qC713DFNtg8hHiT-HeHZSp24-k5wCiaY",
+        "1B3YLcWvZry6SwHFqs6fQaKTr6t2PX9Vk",
+        "1AVAeKFPoc70fEmd5aH-dA5y51P6w8ilf",
+        "1qhwZz7s-AWIriui2qnxW7nnxW6m8H0OK"
+      ],
+      "trailer": "L-j60I3qlMw",
+      "filme": "1YrL1qIxqRM",
+      "pastaFotos": "https://drive.google.com/drive/folders/1D2y_OgCxM3QEx0MIsJUGQW8z1e-bhbot",
+      "pastaVideos": "https://drive.google.com/drive/folders/1szRxNeh3iEhM6npsm-2JjHdt_QBrreor"
+    },
+    "kamilly-e-breno": {
+      "noivos": "Kamilly & Breno",
+      "dataCasamento": "2026-12-12",
+      "local": "",
+      "dataEnvio": "2026-12-18",
+      "qualidade": "Full HD",
+      "capa": "1GK5IBaVksrbBVBbudC5dlNHQhUeRdhBn",
+      "destaques": [
+        "1u9-FsMXQk4ES2IsLtJZIKcDt18Rc9ywi",
+        "1XKnGCW1-P9AHZ_uDbHimaFZdZ0DrNOmU",
+        "1DicDrvU5s6scgFIf_aSrUWD-1_LQTdy5",
+        "10OhQGCSh75G-OpkJfOu5mNZojp_EEqC8",
+        "1HSVeybd17bTr_tsGhkpXb3CmmX6_2WZk",
+        "1brJhq1eFuRKcoiv98UFcOL8ZMrYB_Pde"
+      ],
+      "trailer": "JxC0m1G0lVo",
+      "filme": "",
+      "pastaFotos": "https://drive.google.com/drive/folders/1C8Aa3Nkx7c1chU_6c6p46CqLzkLqLiUM",
+      "pastaVideos": "https://drive.google.com/drive/folders/1mfyBRA3cSg388bnhL-Qxl1So3RWl2w6y",
+      "capaPosicao": "center 10%"
+    }
+  }
+}

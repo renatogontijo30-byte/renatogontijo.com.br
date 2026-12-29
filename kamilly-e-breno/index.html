@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Renato Gontijo · Entrega</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0a0a;--card:#151515;--line:#262626;--txt:#f2f2f2;--mut:#a3a3a3;--gold:#d4b483;--red:#e50914}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  .serif{font-family:"Cormorant Garamond",Georgia,serif}
+
+  /* Cabeçalho */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:18px 4vw;background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,0));transition:background .3s}
+  header.solid{background:rgba(10,10,10,.96);backdrop-filter:blur(8px)}
+  .brand{font-family:"Cormorant Garamond",serif;font-size:22px;letter-spacing:.28em;text-transform:uppercase;font-weight:500}
+  .brand small{display:block;font-family:Inter;font-size:9px;letter-spacing:.42em;color:var(--gold);margin-top:2px}
+  .badge{font-size:12px;color:var(--mut);letter-spacing:.08em}
+
+  /* Telas de estado (acesso / expirado / erro) */
+  .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;
+    background:radial-gradient(ellipse at center,#1a1612 0%,#0a0a0a 70%)}
+  .gate-box{max-width:520px}
+  .gate .mono{width:64px;height:64px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 28px;
+    font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--gold)}
+  .gate h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(32px,5vw,46px);line-height:1.1;margin-bottom:16px}
+  .gate p{color:var(--mut);line-height:1.7;font-size:15px}
+  .gate .line{width:48px;height:1px;background:var(--gold);margin:26px auto}
+  .gate .btn{margin-top:28px}
+
+  /* Hero */
+  .hero{position:relative;height:100vh;min-height:560px;display:flex;align-items:flex-end;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 30%;transform:scale(1.06);animation:zoom 18s ease-out forwards}
+  @keyframes zoom{to{transform:scale(1)}}
+  /* Prévia automática (estilo Netflix) */
+  .hero-vid{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.2s ease;pointer-events:none;background:#000}
+  .hero-vid.show{opacity:1}
+  .hero-vid iframe,.hero-vid > div{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(56.25vw,100vh);
+    transform:translate(-50%,-50%) scale(1.18);border:0}
+  .hero-ctrl{position:absolute;z-index:3;right:4vw;bottom:16vh;display:none;gap:10px}
+  .hero-ctrl.on{display:flex}
+  .hero-ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.35);
+    color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(4px);transition:background .2s}
+  .hero-ctrl button:hover{background:rgba(255,255,255,.18)}
+  .hero::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.1) 100%),
+               linear-gradient(0deg,var(--bg) 0%,rgba(10,10,10,0) 40%)}
+  .hero-in{position:relative;z-index:2;padding:0 4vw 14vh;max-width:760px}
+  .tag{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+  .tag b{background:var(--red);color:#fff;font-size:10px;letter-spacing:.1em;padding:3px 6px;border-radius:2px}
+  .hero h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(48px,8vw,104px);line-height:.95;margin-bottom:18px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:#d4d4d4;font-size:15px;margin-bottom:30px}
+  .meta .dot{width:4px;height:4px;border-radius:50%;background:var(--mut)}
+  .meta .hd{border:1px solid #737373;border-radius:3px;padding:1px 6px;font-size:11px;font-weight:600;letter-spacing:.06em}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:600 16px Inter;padding:14px 28px;border-radius:5px;transition:transform .15s,background .2s,opacity .2s}
+  .btn:hover{transform:scale(1.03)}
+  .btn-w{background:#fff;color:#000}.btn-w:hover{background:#e5e5e5}
+  .btn-g{background:rgba(109,109,110,.7);color:#fff}.btn-g:hover{background:rgba(109,109,110,.5)}
+  .btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
+
+  /* Aviso de prazo */
+  .countdown{position:relative;z-index:3;margin:-40px 4vw 0;padding:18px 22px;border:1px solid rgba(212,180,131,.35);border-radius:8px;
+    background:linear-gradient(90deg,rgba(212,180,131,.12),rgba(212,180,131,.03));display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .countdown .num{font-family:"Cormorant Garamond",serif;font-size:40px;line-height:1;color:var(--gold);min-width:54px;text-align:center}
+  .countdown .txt{flex:1;min-width:220px;font-size:14px;line-height:1.6;color:#d4d4d4}
+  .countdown .txt strong{color:#fff}
+  .countdown .bar{width:100%;height:3px;background:#262626;border-radius:3px;overflow:hidden}
+  .countdown .bar i{display:block;height:100%;background:var(--gold)}
+  .countdown.urgent{border-color:rgba(229,9,20,.5);background:linear-gradient(90deg,rgba(229,9,20,.14),rgba(229,9,20,.03))}
+  .countdown.urgent .num{color:#ff4d57}.countdown.urgent .bar i{background:#ff4d57}
+
+  /* Seções */
+  section{padding:56px 4vw 0}
+  .sec-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+  .sec-h h2{font-size:20px;font-weight:600}
+  .sec-h span{font-size:13px;color:var(--mut)}
+
+  /* Galeria */
+  .row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,23%);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#333 transparent}
+  .ph{position:relative;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:var(--card);cursor:zoom-in;scroll-snap-align:start}
+  .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .3s;filter:brightness(.92)}
+  .ph:hover img{transform:scale(1.07);filter:brightness(1.05)}
+
+  /* Cards de download */
+  .dl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .dl a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:220px;padding:28px;border-radius:10px;overflow:hidden;
+    border:1px solid var(--line);background:var(--card);transition:transform .25s,border-color .25s}
+  .dl a:hover{transform:translateY(-4px);border-color:var(--gold)}
+  .dl a .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28;transition:opacity .3s,transform .6s}
+  .dl a:hover .bg{opacity:.4;transform:scale(1.05)}
+  .dl a::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.1))}
+  .dl a > *:not(.bg){position:relative;z-index:2}
+  .dl .ic{font-size:34px;margin-bottom:12px}
+  .dl h3{font-size:22px;font-weight:600;margin-bottom:6px}
+  .dl p{font-size:14px;color:var(--mut)}
+  .dl .go{margin-top:16px;font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.06em}
+  .dl a.off{pointer-events:none;opacity:.45}
+
+  footer{padding:70px 4vw 40px;margin-top:70px;border-top:1px solid var(--line);color:#737373;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer .brand{font-size:16px;color:#a3a3a3}
+
+  /* Modal de vídeo / foto */
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:4vw}
+  .modal.open{display:flex;animation:fade .25s}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  #modal-body{width:100%;display:flex;align-items:center;justify-content:center}
+  .modal .frame{width:min(1280px,100%);aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .modal iframe{width:100%;height:100%;border:0}
+  .modal img{max-width:100%;max-height:90vh;border-radius:6px}
+  .x{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
+  .x:hover{background:rgba(255,255,255,.25)}
+  .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:24px;cursor:pointer}
+  .nav.l{left:20px}.nav.r{right:20px}
+
+  @media (max-width:720px){
+    .hero-in{padding-bottom:16vh}
+    .btn{padding:12px 20px;font-size:15px}
+    .row{grid-auto-columns:70%}
+    .dl{grid-template-columns:1fr}
+    .countdown{margin-top:-24px}
+    .brand{font-size:17px}
+    .badge{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="brand">Renato Gontijo<small>Films</small></div>
+  <div class="badge" id="badge"></div>
+</header>
+
+<main id="app"></main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <button class="x" aria-label="Fechar" onclick="fecharModal()">✕</button>
+  <div id="modal-body"></div>
+</div>
+
+<script>
+const PRAZO_DIAS = 7;
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Foto do Drive: aceita o ID do arquivo ou um link completo
+function foto(v, w = 1600) {
+  if (!v) return '';
+  if (/^https?:\/\//.test(v)) {
+    const m = v.match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/);
+    if (!m) return v;
+    v = m[1] || m[2];
+  }
+  return `https://lh3.googleusercontent.com/d/${v}=w${w}`;
+}
+// Pasta do Drive: aceita ID ou link
+const pasta = v => !v ? '' : /^https?:\/\//.test(v) ? v : `https://drive.google.com/drive/folders/${v}`;
+// YouTube: aceita ID ou link
+function yt(v) {
+  if (!v) return '';
+  const m = String(v).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
+  return m ? m[1] : v;
+}
+
+function dataBR(iso) {
+  if (!iso) return '';
+  const [a, m, d] = iso.split('-').map(Number);
+  return new Date(a, m - 1, d).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+}
+function diasRestantes(iso) {
+  const [a, m, d] = iso.split('-').map(Number);
+  const fim = new Date(a, m - 1, d + PRAZO_DIAS);          // meia-noite do 8º dia
+  return { ms: fim - new Date(), fim };
+}
+
+function gate(titulo, texto, extra = '') {
+  document.getElementById('top').classList.add('solid');
+  app.innerHTML = `<div class="gate"><div class="gate-box">
+    <div class="mono">RG</div>
+    <h1>${titulo}</h1><div class="line"></div><p>${texto}</p>${extra}
+  </div></div>`;
+}
+
+async function iniciar() {
+  const slug = 'kamilly-e-breno';
+  if (!slug) {
+    return gate('Acesso exclusivo',
+      'Esta é uma sala de entrega privada.<br>Use o link pessoal que você recebeu para assistir ao seu filme e baixar suas memórias.');
+  }
+  let dados;
+  try {
+    const r = await fetch('../clientes.json?v=' + Date.now(), { cache: 'no-store' });
+    dados = await r.json();
+  } catch (e) {
+    return gate('Algo não carregou', 'Atualize a página em alguns segundos.');
+  }
+  const c = (dados.clientes || {})[slug];
+  if (!c) return gate('Link não encontrado', 'Confira se o link está completo, exatamente como foi enviado.');
+
+  const zap = dados.whatsapp ? `<a class="btn btn-w" target="_blank" rel="noopener"
+      href="https://wa.me/${dados.whatsapp}?text=${encodeURIComponent('Olá! Meu link de entrega (' + c.noivos + ') expirou.')}">Falar no WhatsApp</a>` : '';
+
+  const { ms, fim } = diasRestantes(c.dataEnvio);
+  if (ms <= 0) {
+    return gate('Prazo encerrado',
+      `O acesso de <strong style="color:#fff">${esc(c.noivos)}</strong> ficou disponível por ${PRAZO_DIAS} dias e foi encerrado em ${fim.toLocaleDateString('pt-BR')}.<br>Para reabrir, fale com a gente.`, zap);
+  }
+  renderizar(c, ms, fim);
+}
+
+let fotos = [], idxFoto = 0;
+
+function renderizar(c, ms, fim) {
+  document.title = `${c.noivos} · Renato Gontijo`;
+  const dias = Math.ceil(ms / 86400000);
+  const horas = Math.floor(ms / 3600000);
+  const pct = Math.max(2, Math.min(100, ms / (PRAZO_DIAS * 86400000) * 100));
+  const urgente = dias <= 2;
+  const restante = horas < 24 ? `${horas}h` : dias;
+  const rotulo = horas < 24 ? 'restantes' : (dias === 1 ? 'dia' : 'dias');
+  fotos = (c.destaques || []).map(f => foto(f, 2000));
+  const capa = foto(c.capa, 2400);
+  const trailer = yt(c.trailer), filme = yt(c.filme);
+  document.getElementById('badge').textContent = `Entrega exclusiva · ${c.noivos}`;
+
+  app.innerHTML = `
+  <div class="hero">
+    <div class="hero-bg" style="background-image:url('${capa}');background-position:${esc(c.capaPosicao || 'center 30%')}"></div>
+    <div class="hero-vid" id="heroVid"><div id="heroPlayer"></div></div>
+    <div class="hero-ctrl" id="heroCtrl">
+      <button id="btnSom" title="Ativar som" onclick="alternarSom()">🔇</button>
+      <button id="btnRever" title="Ver prévia de novo" onclick="reverPrevia()" style="display:none">↻</button>
+    </div>
+    <div class="hero-in">
+      <div class="tag"><b>FILME</b> Um filme de casamento</div>
+      <h1>${esc(c.noivos)}</h1>
+      <div class="meta">
+        <span>${esc(dataBR(c.dataCasamento))}</span>
+        ${c.local ? `<span class="dot"></span><span>${esc(c.local)}</span>` : ''}
+        <span class="dot"></span><span class="hd">${c.qualidade || '4K'}</span>
+      </div>
+      <div class="actions">
+        <button class="btn btn-w" ${trailer ? '' : 'disabled'} onclick="abrirVideo('${esc(trailer)}')">▶ Assistir Trailer</button>
+        <button class="btn btn-g" ${filme ? '' : 'disabled'} onclick="abrirVideo('${esc(filme)}')">🎬 Assistir Filme Completo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="countdown ${urgente ? 'urgent' : ''}">
+    <div class="num">${restante}</div>
+    <div class="txt"><strong>${rotulo === 'restantes' ? 'Últimas horas de acesso.' : `${rotulo} de acesso restantes.`}</strong>
+      Baixe suas fotos e vídeos originais até <strong>${fim.toLocaleDateString('pt-BR')}</strong>. Depois disso, esta página é bloqueada automaticamente.</div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+  </div>
+
+  ${fotos.length ? `
+  <section>
+    <div class="sec-h"><h2>Momentos em destaque</h2><span>${fotos.length} fotos · clique para ampliar</span></div>
+    <div class="row">${fotos.map((f, i) => `<div class="ph" onclick="abrirFoto(${i})"><img loading="lazy" src="${foto(c.destaques[i], 800)}" alt="Foto ${i + 1}"></div>`).join('')}</div>
+  </section>` : ''}
+
+  <section>
+    <div class="sec-h"><h2>Baixe tudo em resolução original</h2><span>Arquivos sem compressão</span></div>
+    <div class="dl">
+      <a href="${esc(pasta(c.pastaFotos))}" target="_blank" rel="noopener" class="${c.pastaFotos ? '' : 'off'}">
+        <div class="bg" style="background-image:url('${fotos[0] || capa}')"></div>
+        <div class="ic">📸</div><h3>Baixar Fotos Originais</h3>
+        <p>Todas as fotos do grande dia, na qualidade máxima.</p><div class="go">ABRIR PASTA →</div>
+      </a>
+      <a href="${esc(pasta(c.pastaVideos))}" target="_blank" rel="noopener" class="${c.pastaVideos ? '' : 'off'}">
+        <div class="bg" style="background-image:url('${fotos[1] || capa}')"></div>
+        <div class="ic">💾</div><h3>Baixar Vídeos Originais</h3>
+        <p>Trailer e filme completo nos arquivos originais.</p><div class="go">ABRIR PASTA →</div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="brand">Renato Gontijo</div>
+    <div>Feito com carinho para ${esc(c.noivos)} · disponível até ${fim.toLocaleDateString('pt-BR')}</div>
+  </footer>`;
+
+  // Bloqueia sozinho se a página ficar aberta até o fim do prazo
+  setTimeout(() => location.reload(), Math.min(ms + 1000, 2147483000));
+
+  if (trailer) iniciarPrevia(trailer);
+}
+
+// ===== Prévia de 30 s do trailer no topo (sem som, volta para a foto no fim) =====
+const PREVIA_ATRASO = 3000, PREVIA_SEG = 30;
+let ytPlayer = null, previaId = '', previaTimer = null;
+
+function iniciarPrevia(id) {
+  previaId = id;
+  if (window.YT && YT.Player) return criarPlayer();
+  window.onYouTubeIframeAPIReady = criarPlayer;
+  const s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(s);
+}
+function criarPlayer() {
+  ytPlayer = new YT.Player('heroPlayer', {
+    host: 'https://www.youtube-nocookie.com',
+    videoId: previaId,
+    playerVars: { autoplay: 0, mute: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1,
+                  modestbranding: 1, iv_load_policy: 3, start: 0, end: PREVIA_SEG },
+    events: {
+      onReady: () => { ytPlayer.mute(); setTimeout(tocarPrevia, PREVIA_ATRASO); },
+      onStateChange: e => {
+        if (e.data === YT.PlayerState.PLAYING) {
+          clearTimeout(previaTimer);
+          previaTimer = setTimeout(() => document.getElementById('heroVid')?.classList.add('show'), 700);
+          document.getElementById('heroCtrl')?.classList.add('on');
+          document.getElementById('btnRever').style.display = 'none';
+        }
+        if (e.data === YT.PlayerState.ENDED) fimPrevia();
+      }
+    }
+  });
+}
+function tocarPrevia() {
+  if (!ytPlayer || document.getElementById('modal').classList.contains('open')) return;
+  ytPlayer.seekTo(0, true); ytPlayer.playVideo();
+}
+function fimPrevia() {
+  clearTimeout(previaTimer);
+  document.getElementById('heroVid')?.classList.remove('show');
+  document.getElementById('btnRever').style.display = '';
+  document.getElementById('btnSom').style.display = 'none';
+}
+function reverPrevia() {
+  document.getElementById('btnSom').style.display = '';
+  tocarPrevia();
+}
+function alternarSom() {
+  if (!ytPlayer) return;
+  const b = document.getElementById('btnSom');
+  if (ytPlayer.isMuted()) { ytPlayer.unMute(); ytPlayer.setVolume(80); b.textContent = '🔊'; b.title = 'Tirar o som'; }
+  else { ytPlayer.mute(); b.textContent = '🔇'; b.title = 'Ativar som'; }
+}
+function pausarPrevia() {
+  if (!ytPlayer || !ytPlayer.pauseVideo) return;
+  ytPlayer.pauseVideo(); fimPrevia();
+}
+
+function abrirVideo(id) {
+  if (!id) return;
+  pausarPrevia();
+  document.getElementById('modal-body').innerHTML =
+    `<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&vq=hd2160"
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function abrirFoto(i) {
+  idxFoto = (i + fotos.length) % fotos.length;
+  document.getElementById('modal-body').innerHTML =
+    `<button class="nav l" onclick="event.stopPropagation();abrirFoto(idxFoto-1)">‹</button>
+     <img src="${fotos[idxFoto]}" alt="">
+     <button class="nav r" onclick="event.stopPropagation();abrirFoto(idxFoto+1)">›</button>`;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function fecharModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.getElementById('modal-body').innerHTML = '';
+  document.body.style.overflow = '';
+}
+document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') fecharModal(); });
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('modal').classList.contains('open')) return;
+  if (e.key === 'Escape') fecharModal();
+  if (fotos.length && document.querySelector('#modal-body img')) {
+    if (e.key === 'ArrowRight') abrirFoto(idxFoto + 1);
+    if (e.key === 'ArrowLeft') abrirFoto(idxFoto - 1);
+  }
+});
+window.addEventListener('scroll', () => document.getElementById('top').classList.toggle('solid', scrollY > 60));
+
+iniciar();
+</script>
+</body>
+</html>
