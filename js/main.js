@@ -93,17 +93,3 @@
     window.open('https://wa.me/5537988125774?text=' + encodeURIComponent(txt), '_blank', 'noopener');
   });
 })();
-
-// no celular, os links do Instagram abrem direto o aplicativo (sem o app, abre o site)
-document.addEventListener('click', e => {
-  const a = e.target.closest('a[href*="instagram.com/renatogontijo_"]');
-  if (!a) return;
-  const ua = navigator.userAgent;
-  if (/Android/i.test(ua)) {
-    e.preventDefault();
-    location.href = 'intent://instagram.com/_u/renatogontijo_/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=' + encodeURIComponent(a.href) + ';end';
-  } else if (/iPhone|iPad|iPod/i.test(ua)) {
-    e.preventDefault();
-    location.href = 'instagram://user?username=renatogontijo_';
-  }
-});
