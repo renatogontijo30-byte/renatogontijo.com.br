@@ -73,7 +73,7 @@ window.mede=(n,padrao)=>fbq(padrao?'track':'trackCustom',n,oferta);
 
 <header class="topo">
   <div class="w">
-    <div class="marca">Aula ao vivo · terça, 05/01, às 20h · só 10 pessoas</div>
+    <div class="marca">Aula ao vivo · quinta, 07/01, às 20h · só 10 pessoas</div>
     <h1>Faço no máximo 47 casamentos por ano. <em>Já fechei 43</em> para 2027.</h1>
     <p class="apoio">Com 2 mil seguidores. Eu vou abrir a minha tela, ao vivo, e mostrar o que eu faço: do perfil à edição com IA. Para quem trabalha com casamento em foto, vídeo ou stories.</p>
     <div class="v">
@@ -84,7 +84,7 @@ window.mede=(n,padrao)=>fbq(padrao?'track':'trackCustom',n,oferta);
       </div>
     </div>
     <button type="button" class="bt vaga">Quero uma das 10 vagas</button>
-    <p class="apoio"><strong style="color:var(--texto)">Terça, 05/01, às 20h (horário de Brasília).</strong> Você não paga com dinheiro. Paga com presença.</p>
+    <p class="apoio"><strong style="color:var(--texto)">Quinta, 07/01, às 20h (horário de Brasília).</strong> Você não paga com dinheiro. Paga com presença.</p>
     <p class="ponte"><strong>Veio pelo anúncio da mentoria?</strong> Comece por esta aula: você conhece o método antes de decidir.</p>
   </div>
 </header>
@@ -122,7 +122,7 @@ window.mede=(n,padrao)=>fbq(padrao?'track':'trackCustom',n,oferta);
 <section class="alt fim">
   <div class="w">
     <h2>São <em>10 vagas</em> nesta aula</h2>
-    <p>A aula é na terça, 05/01, às 20h (horário de Brasília). O link eu mando no grupo do WhatsApp. Depois da aula, eu apresento a minha mentoria no grupo. Mas quem estiver ao vivo já sai com o método na mão, entrando nela ou não.</p>
+    <p>A aula é na quinta, 07/01, às 20h (horário de Brasília). O link eu mando no grupo do WhatsApp. Depois da aula, eu apresento a minha mentoria no grupo. Mas quem estiver ao vivo já sai com o método na mão, entrando nela ou não.</p>
     <button type="button" class="bt vaga">Quero uma das 10 vagas</button>
   </div>
 </section>
@@ -132,7 +132,7 @@ window.mede=(n,padrao)=>fbq(padrao?'track':'trackCustom',n,oferta);
 <dialog id="quiz" aria-labelledby="q1">
   <div id="p1"><h2 id="q1">O que você faz no casamento?</h2>
     <div class="op"><button type="button" data-f="fotógrafo(a)">Fotografia</button><button type="button" data-f="videomaker">Vídeo</button><button type="button" data-f="storymaker">Stories</button><button type="button" data-f="iniciante">Estou começando</button></div></div>
-  <div id="p2" hidden><h2>A aula é terça, 05/01, às 20h. Você vai aparecer ao vivo?</h2>
+  <div id="p2" hidden><h2>A aula é quinta, 07/01, às 20h. Você vai aparecer ao vivo?</h2>
     <div class="op"><a class="pri" id="zap" target="_blank" rel="noopener" href="#">Sim, quero minha vaga</a><button type="button" id="nao">Agora não consigo</button></div></div>
   <button type="button" class="fecha" id="fecha">Voltar para a página</button>
 </dialog>
@@ -164,7 +164,7 @@ function abre() { $('p1').hidden = false; $('p2').hidden = true; quiz.showModal(
 document.querySelectorAll('.vaga').forEach(b => b.onclick = abre);
 document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {
   const f = b.dataset.f, quem = f === 'iniciante' ? 'Estou começando no casamento' : 'Trabalho como ' + f;
-  $('zap').href = 'https://wa.me/5537984183154?text=' + encodeURIComponent('Oi, Renato! Quero uma vaga na aula ao vivo de terça, 05/01, às 20h. ' + quem + ' e vou participar ao vivo.');
+  $('zap').href = 'https://wa.me/5537984183154?text=' + encodeURIComponent('Oi, Renato! Quero uma vaga na aula ao vivo de quinta, 07/01, às 20h. ' + quem + ' e vou participar ao vivo.');
   $('p1').hidden = true; $('p2').hidden = false; $('zap').focus();
 });
 $('zap').addEventListener('click', () => { mede('Contact', true); mede('CliqueWhatsApp'); quiz.close(); });
